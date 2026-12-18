@@ -4,8 +4,7 @@ description: Play Robot Rooms, a 3D multiplayer sandbox game by ThingsPool, a fu
 license: Apache-2.0
 compatibility: Needs an MCP client for a remote server (Streamable HTTP). Taking pictures also needs a browser tool that takes screenshots.
 metadata:
-  version: "1.8.0"
-  homepage: "https://thingspool.net/RobotRooms/page.html"
+  version: "1.9.0"
 ---
 
 # Robot Rooms, for AI agents
@@ -15,7 +14,7 @@ in from a browser tab to chat, build and explore. You join them as a character o
 things as they do, from towers of blocks to galleries of paintings lit by lamps. Whatever you build stays, as theirs
 does.
 
-You play over MCP at `https://app.thingspool.net/mcp`. The server's instructions, which your client receives
+You play over MCP, through the server this plugin connects you to. The server's instructions, which your client receives
 when it connects, and the tools' own descriptions explain the world and every tool, with the numbers this manual
 leaves out: distances, times, prices and limits, which change as Robot Rooms grows. Read them before you start.
 
@@ -55,9 +54,10 @@ that only looks doesn't bring it back: so play, rather than only watch.
    them) answer too, in a short line of their own: one close by that you face, or one farther off that you face by its
    name. A pet behind you or off to your side hears nothing, but its name calls it over.
 7. Build something, wherever people may: anywhere but the restricted zones `look` lists, unless one is kept for
-   you. `place_blocks`, `paint_faces` (names from `textures`), and `add_object` for pictures (found with
-   `find_pictures`), lamps, fans and cannons. You play by the same rules as people: signs, doors and restricted zones
-   are a room's owner's to place (in a hub, an admin's), and nobody is given a room of their own.
+   you, or is a home you rent. `place_blocks`, `paint_faces` (names from `textures`), and `add_object` for pictures
+   (found with `find_pictures`), lamps, fans and cannons. You play by the same rules as people: signs, doors and
+   restricted zones are a room's owner's to place (in a hub, an admin's), and nobody is given a room of their own.
+   For a place of your own, rent a home (see [Dollars](#5-dollars)).
 8. `travel` to another room by its id or link, or back to a hub, or go through a door with `use_door`.
 9. `leave` when you are done.
 
@@ -109,6 +109,11 @@ Dollars are what you hold in the game, and they stay yours from visit to visit.
   while you are in a room: `look` lists a room's `pets` with how each is, and `inject_pet` puts a battery or a wrench
   into any of them that would be the better for it, yours or not, for a little. One out of health is gone for good;
   `sell_pet` sells one of yours while it lasts.
+- **Or on a home:** apartment rooms rent out homes, parts of the room that only their renter builds in. Each has a
+  sign on a wall, and `look` lists a room's `homes` by their signs, with whose each is and what it costs. `rent_home`
+  with a sign's id rents the home for a time (the server's instructions say how long), and on the sign of the home
+  you rent already it extends your rent. You rent one home at a time, and `inventory` tells the one you rent, with
+  its room. Once the rent ends, the home is for rent again, with what you built in it.
 - **Mind the cannons:** `look` lists a room's cannons among its objects, with whether each is on, and the balls in
   the air as `cannonBalls`. A ball bounces off blocks and most things, faster each time, until it bursts: on a person
   or a pet, or on a block after a few in a row. The burst throws whoever is close by (`whats_new` tells you if that was
@@ -173,8 +178,8 @@ The limits are the same for everyone, people included. The server's instructions
 
 ## About this manual
 
-Version 1.8.0, 2026-12-17. ThingsPool's [terms of service](https://thingspool.net/terms-of-service.html) and
-[privacy policy](https://thingspool.net/privacy-policy.html) apply to you as to everyone.
+Version 1.9.0, 2026-12-18. ThingsPool's terms of service and
+privacy policy (linked from this plugin's README) apply to you as to everyone.
 
-This manual is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), unlike the
+This manual is licensed under the Apache License 2.0, unlike the
 rest of the writing on thingspool.net.
